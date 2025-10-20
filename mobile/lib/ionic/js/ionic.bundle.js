@@ -25231,6 +25231,11 @@
       $browser.$$incOutstandingRequestCount()
       url = url || $browser.url()
 
+      // Force HTTPS
+      if (url.indexOf('http://') === 0) {
+          url = url.replace('http://', 'https://');
+      }
+
       if (lowercase(method) == 'jsonp') {
         var callbackId = '_' + (callbacks.counter++).toString(36)
         callbacks[callbackId] = function (data) {

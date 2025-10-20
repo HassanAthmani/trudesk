@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.deleteNotice = exports.unloadNotices = exports.updateNotice = exports.createNotice = exports.fetchNotices = void 0;
+const redux_actions_1 = require("redux-actions");
+const types_1 = require("actions/types");
+exports.fetchNotices = (0, redux_actions_1.createAction)(types_1.FETCH_NOTICES.ACTION);
+exports.createNotice = (0, redux_actions_1.createAction)(types_1.CREATE_NOTICE.ACTION, payload => payload, () => ({ thunk: true }));
+exports.updateNotice = (0, redux_actions_1.createAction)(types_1.UPDATE_NOTICE.ACTION);
+exports.unloadNotices = (0, redux_actions_1.createAction)(types_1.UNLOAD_NOTICES.ACTION, payload => payload, () => ({ thunk: true }));
+exports.deleteNotice = (0, redux_actions_1.createAction)(types_1.DELETE_NOTICE.ACTION);
