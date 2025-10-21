@@ -177,7 +177,7 @@ installController.install = function (req, res) {
         })
       },
       function (next) {
-        // if (!eEnabled) return next()
+        if (!eEnabled) return next()
         async.parallel(
           [
             function (done) {
